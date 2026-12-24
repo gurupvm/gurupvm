@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/1bdf27aeab.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            /*border: 1px solid red;*/
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            width: 100%;
+            height: 8vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background-color: white;
+        }
+
+        .hleft {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bar {
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 29px;
+            gap: 0.9px;
+        }
+
+        .logo span {
+            font-size: 22px;
+            font-weight: 550;
+            letter-spacing: -1px;
+        }
+
+        .logo sup {
+            font-size: 10px;
+            padding-bottom: 15px;
+            color: #353535;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .mic {
+            padding: 10px;
+            border-radius: 50px;
+            background-color: rgba(206, 205, 205, 0.288);
+            font-size: 17px;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+
+        .search-box input {
+            padding: 10px;
+            width: 550px;
+            height: 40px;
+            border-radius: 25px 0 0 25px;
+            border: 1px solid rgba(128, 128, 128, 0.644);
+            border-right: none;
+            outline: none;
+            font-size: 17px;
+            font-weight: lighter;
+            padding-left: 25px;
+        }
+
+        .search-box button {
+            font-size: 20px;
+            padding: 10px;
+            height: 40px;
+            padding: 0 15px 0 15px;
+            border-radius: 0 25px 25px 0;
+            border: 1px solid rgba(128, 128, 128, 0.644);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .hright {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .hright img {
+            width: 35px;
+            border-radius: 50px;
+        }
+
+        .hright button {
+            padding: 8px 13px;
+            font-size: 13px;
+            font-weight: bolder;
+            color: black;
+            border-radius: 25px;
+            outline: none;
+            border: none;
+            background-color: rgba(206, 205, 205, 0.288);
+            cursor: pointer;
+        }
+
+        main {
+           /* border: 1px solid navy;*/
+            width: 100%;
+            height: 92vh;
+            margin-top: 8vh;
+            display: grid;
+            grid-template-columns: 0.8fr 4fr;
+            overflow: hidden;
+        }
+
+        .left {
+           /* border: 1px solid rgb(128, 0, 0);*/
+            height: 92vh;
+            padding: 20px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            scrollbar-width: thin;
+            scrollbar-color: #ccc transparent;
+        }
+
+        .right {
+           /* border: 1px solid rgb(0, 128, 0);*/
+            height: 92vh;
+            min-width: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .left a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 20px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-left: -13px;
+            color: black;
+        }
+
+        .left a:hover {
+            background-color: rgba(235, 235, 235, 0.76);
+        }
+
+        .left a span {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            padding-left: 20px;
+            font-size: 14px;
+        }
+
+        .left h3 {
+            font-size: 16px;
+            margin: 20px 0px 20px;
+        }
+
+        nav hr {
+            width: 180px;
+            margin: 20px 0px 20px;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+        nav div {
+            background: transparent;
+        }
+
+        nav div a {
+            background-color: #ddddddbd;
+        }
+
+        nav div a:hover {
+            background-color: #ddddddbd;
+        }
+
+        .categories {
+            padding: 9px 10px;
+            display: flex;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background-color: white;
+            gap: 8px;
+            top: 0px;
+            z-index:10;
+            overflow-x: auto;
+        }
+
+        .categories button {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .categories button:hover {
+            background-color: #dad5d5ef;
+        }
+
+        .categories .selected {
+            background-color: black;
+            color: white;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns:1fr 1fr 1fr;
+            gap: 20px;
+            padding: 15px;
+        }
+
+        .thumbnail {
+           /* border: 2px solid yellow;*/
+            position: relative;
+            width: 100%;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+        }
+
+        .duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: black;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            border: 2px solid rgb(255, 0, 0);
+        }
+
+        .avatar img {
+            width: 35px;
+            border-radius: 50px;
+        }
+
+        .btm-cont {
+           /* border: 2px solid green;*/
+            width: 100%;
+            display: flex;
+            gap: 12px;
+            padding-top: 8px;
+        }
+
+        .btm-cont .dot {
+           /* border: 1px solid blueviolet;*/
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        .btm-text h4{
+            font-size: 15px;
+        }
+    </style>
+
+    <header>
+        <div class="hleft">
+            <div class="bar">
+                <i class="fa-solid fa-bars" style="color: rgb(0, 0, 0);"></i>
+            </div>
+
+            <div class="logo">
+                <i class="fa-brands fa-youtube" style="color: rgb(255, 0, 51);"></i>
+                <span>YouTube</span>
+                <sup>IN</sup>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+
+            <button>
+                <i class="fa-solid fa-magnifying-glass" style="color: rgb(26, 33, 44);"></i>
+            </button>
+
+            <div class="mic">
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+        </div>
+
+        <div class="hright">
+            <button>
+                <i class="fa-solid fa-plus" style="color: rgb(0, 0, 0);"></i>
+                <span>Create</span>
+            </button>
+
+            <i class="fa-regular fa-bell fa-lg" style="color: rgb(0, 0, 0);"></i>
+
+            <img src="https://yt3.ggpht.com/tSRGfH1cFuuCUOnzkSqyxDm2IURge0XuarhZcMYp1iAkuTjGo3CcK-XUbARAr1b7IPJPlk6hqAY=s88-c-k-c0x00ffffff-no-rj"
+                alt="">
+        </div>
+    </header>
+
+    <main>
+        <div class="left">
+            <nav>
+                <div>
+                    <a href="house">
+                        <i class="fa-solid fa-house" style="color: rgb(0, 0, 0);"></i>
+                        <span>Home</span>
+                    </a>
+                </div>
+
+                <a href="">
+                    <i class="fa-brands fa-youtube-shorts" style="color: rgb(0, 0, 0);"></i>
+                    <span>Shorts</span>
+                </a>
+
+                <a href="">
+                    <i class="fa-solid fa-tv" style="color: rgb(0, 0, 0);"></i>
+                    <span>subscription</span>
+                </a>
+
+                <hr>
+
+                <h3>You ></h3>
+
+                <a href="">
+                    <i class="fa-solid fa-clock-rotate-left" style="color: rgb(0, 0, 0);"></i>
+                    <span>History</span>
+                </a>
+
+                <a href="">
+                    <i class="fa-solid fa-list" style="color: rgb(0, 0, 0);"></i>
+                    <span>Playlist</span>
+                </a>
+
+                <a href="">
+                    <i class="fa-regular fa-circle-play" style="color: rgb(0, 0, 0);"></i>
+                    <span>Your videos</span>
+                </a>
+
+                <a href="">
+                    <i class="fa-regular fa-clock" style="color: rgb(0, 0, 0);"></i>
+                    <span>Watch later</span>
+                </a>
+
+                <a href="">
+                    <i class="fa-regular fa-thumbs-up" style="color: rgb(0, 0, 0);"></i>
+                    <span>Liked videos</span>
+                </a>
+
+                <hr>
+
+                <h3>Subscriptions</h3>
+
+                <hr>
+
+                <h3>Explore</h3>
+
+                <a href="">
+                    <i class="fa-solid fa-fire" style="color: rgb(0, 0, 0);"></i>
+                    <span>Trending</span>
+                </a>
+
+                <a href="">
+                    <i class="fa-solid fa-music" style="color: rgb(0, 0, 0);"></i>
+                    <span>Music</span>
+                </a>
+
+                <a href="">
+                    <i class="fa-solid fa-film" style="color: rgb(0, 0, 0);"></i>
+                    <span>Movies & TV</span>
+                </a>
+
+                <a href="">
+                    <i class="fa-solid fa-gamepad" style="color: rgb(0, 0, 0);"></i>
+                    <span>Gaming</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="right">
+            <div class="categories">
+                <button class="selected">All</button>
+                <button>Music</button>
+                <button>Gaming</button>
+                <button>Live</button>
+                <button>News</button>
+                <button>Tamil cinema</button>
+                <button>Mixes</button>
+                <button>Web Development</button>
+                <button>Comedy</button>
+                <button>Recently uploaded</button>
+                <button>Watched</button>
+            </div>
+
+            <div class="content">
+                <div class="full-box">
+                    <div class="thumbnail">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6-IEcgA6eDVmPXivIh3uwm5LVIWgi9lj7Wo0RizfNBA&s=10" alt="">
+                        <span class="duration">20:30</span>
+                    </div>
+                    <div class="btm-cont">
+                        <div class="avatar">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_FwyHPlgR4zvB80bzh8m7KCwOXNtfnJdTpRpfJlMh-nEV37Xt5foO6ymN&s=10" alt="">
+                        </div>
+                        <div class="btm-text">
+                            <h4>Viral YouTube thumbnails | Cinematic Thumbnail | Youtube Thumbnails</h4>
+                            <p>Tamil tech</p>
+                            <p>850K views • 1 day ago</p>
+                        </div>
+                        <div class="dot">
+                            <i class="fa-solid fa-ellipsis-vertical" style="color: rgb(0, 0, 0);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="full-box">
+                    <div class="thumbnail">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6-IEcgA6eDVmPXivIh3uwm5LVIWgi9lj7Wo0RizfNBA&s=10" alt="">
+                        <span class="duration">20:30</span>
+                    </div>
+                    <div class="btm-cont">
+                        <div class="avatar">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_FwyHPlgR4zvB80bzh8m7KCwOXNtfnJdTpRpfJlMh-nEV37Xt5foO6ymN&s=10" alt="">
+                        </div>
+                       <div class="btm-text">
+                            <h4>Viral YouTube thumbnails | Cinematic Thumbnail | Youtube Thumbnails</h4>
+                            <p>Tamil tech</p>
+                            <p>850K views • 1 day ago</p>
+                        </div>
+                        <div class="dot">
+                            <i class="fa-solid fa-ellipsis-vertical" style="color: rgb(0, 0, 0);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="full-box">
+                    <div class="thumbnail">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6-IEcgA6eDVmPXivIh3uwm5LVIWgi9lj7Wo0RizfNBA&s=10" alt="">
+                        <span class="duration">20:30</span>
+                    </div>
+                    <div class="btm-cont">
+                        <div class="avatar">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_FwyHPlgR4zvB80bzh8m7KCwOXNtfnJdTpRpfJlMh-nEV37Xt5foO6ymN&s=10" alt="">
+                        </div>
+                        <div class="btm-text">
+                            <h4>Viral YouTube thumbnails | Cinematic Thumbnail | Youtube Thumbnails</h4>
+                            <p>Tamil tech</p>
+                            <p>850K views • 1 day ago</p>
+                        </div>
+                        <div class="dot">
+                            <i class="fa-solid fa-ellipsis-vertical" style="color: rgb(0, 0, 0);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="full-box">
+                    <div class="thumbnail">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6-IEcgA6eDVmPXivIh3uwm5LVIWgi9lj7Wo0RizfNBA&s=10" alt="">
+                        <span class="duration">20:30</span>
+                    </div>
+                    <div class="btm-cont">
+                        <div class="avatar">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_FwyHPlgR4zvB80bzh8m7KCwOXNtfnJdTpRpfJlMh-nEV37Xt5foO6ymN&s=10" alt="">
+                        </div>
+                        <div class="btm-text">
+                            <h4>Viral YouTube thumbnails | Cinematic Thumbnail | Youtube Thumbnails</h4>
+                            <p>Tamil tech</p>
+                            <p>850K views • 1 day ago</p>
+                        </div>
+                        <div class="dot">
+                            <i class="fa-solid fa-ellipsis-vertical" style="color: rgb(0, 0, 0);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="full-box">
+                    <div class="thumbnail">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6-IEcgA6eDVmPXivIh3uwm5LVIWgi9lj7Wo0RizfNBA&s=10" alt="">
+                        <span class="duration">20:30</span>
+                    </div>
+                    <div class="btm-cont">
+                        <div class="avatar">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_FwyHPlgR4zvB80bzh8m7KCwOXNtfnJdTpRpfJlMh-nEV37Xt5foO6ymN&s=10" alt="">
+                        </div>
+                        <div class="btm-text">
+                            <h4>Viral YouTube thumbnails | Cinematic Thumbnail | Youtube Thumbnails</h4>
+                            <p>Tamil tech</p>
+                            <p>850K views • 1 day ago</p>
+                        </div>
+                        <div class="dot">
+                            <i class="fa-solid fa-ellipsis-vertical" style="color: rgb(0, 0, 0);"></i>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="full-box">
+                    <div class="thumbnail">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6-IEcgA6eDVmPXivIh3uwm5LVIWgi9lj7Wo0RizfNBA&s=10" alt="">
+                        <span class="duration">20:30</span>
+                    </div>
+                    <div class="btm-cont">
+                        <div class="avatar">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_FwyHPlgR4zvB80bzh8m7KCwOXNtfnJdTpRpfJlMh-nEV37Xt5foO6ymN&s=10" alt="">
+                        </div>
+                        <div class="btm-text">
+                            <h4>Viral YouTube thumbnails | Cinematic Thumbnail | Youtube Thumbnails</h4>
+                            <p>Tamil tech</p>
+                            <p>850K views • 1 day ago</p>
+                        </div>
+                        <div class="dot">
+                            <i class="fa-solid fa-ellipsis-vertical" style="color: rgb(0, 0, 0);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
