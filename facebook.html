@@ -3,47 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>facebook</title>
+    <title>Facebook</title>
 </head>
 <style>
     *{
         margin: 0;
         padding: 0;
         box-sizing: border-box;
+        font-family: Arial, sans-serif;
     }
-    .main{
-        border: 2px solid darkgreen;
-        height: 90vh;
+    main{
+        border: 1px solid red;
         width: 100vw;
+        height: 100vh;
         display: grid;
-        grid-template-columns:6fr 4fr;
-        
-        
+        grid-template-columns: 5fr 4fr;
     }
     .left{
-        border: 2px sold rgb(252, 6, 6);
-    }
-    .left img{
-        width:100%;
-        height: 100%;
+        border: 1px solid rgb(0, 255, 21);
+        position: relative;
     }
     .right{
-        border: 1px solid blue;
+        border: 1px solid rgb(26, 0, 175);
     }
-    .footer{
-        border: 3px solid yellow;
+    .left .background{
+        width: 100%;
+        height: 100%;
+        filter: brightness(50%);
     }
+    .top-cnt .frn{
+        width: 30%;
+        border-radius: 10px;
+    }
+    .top-cnt h4 {
+        color: white;
+        font-size: 13px;
+    }
+    .top-cnt p{
+        border: 1px solid lawngreen;
+        width: 200px;
+        font-weight: 100;
+        font-size: small;
+        color: white;
+    }
+    .top-cnt h2{
+        color: white;
+    }
+    .top-cnt {
+        border: 1px solid beige;
+        position:absolute ;
+        width: 70%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
 </style>
 <body>
-    <div class="main">
-    <div class="left">
-        <h4>Logged in on your phone?</h4>
-    
-        <img src="https://www.facebook.com/images/login/QrCodeLoginPizza.jpg" alt="">
-    </div>
-
-    <div class="right"></div>
-    </div>
+    <main>
+        <div class="left">
+            <img class="background" src="https://www.facebook.com/images/login/QrCodeLoginPizza.jpg" alt="">
+            <div class="top-cnt">
+            <h4>Are you logged in on your phone?</h4>
+            <img class="frn" src="/gurupvm/1000069974.png" alt="">
+            <p>Scan the QR code with your phone's camera and fill in this code to log in.</p>
+            <h2>YSH-LMA-BPCD</h2>
+            </div>
+        </div>
+        <div class="right"></div>
+    </main>
 </body>
-<footer></footer>
 </html>
